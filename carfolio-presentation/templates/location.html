@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Location Automobile (Prototype) — CarFolio{% endblock %}
+
+{% block content %}
+<section class="section-dark" style="padding-top: 132px; padding-bottom: 64px;">
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px;">
+      <span class="eyebrow" style="margin-bottom: 0;">EXPANSION CARFOLIO · INTERMÉDIAIRE DE CONFIANCE</span>
+      <span style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:rgba(255,159,28,0.16); color:#ffb74d; font-size:0.78rem; font-weight:700; letter-spacing:0.04em;">
+        <span class="ms" style="font-size:16px;">science</span>
+        PROTOTYPE · BIENTÔT DISPONIBLE
+      </span>
+    </div>
+    <h1 style="font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; line-height: 1.12; margin: 0 0 14px; color: #fff;">
+      Espace Location Automobile
+    </h1>
+    <p style="max-width: 720px; color: rgba(255,255,255,0.78); font-size: 1.05rem; line-height: 1.65; margin: 0 0 28px;">
+      CarFolio agit uniquement comme intermédiaire entre les clients et les agences de location partenaires, sans posséder sa propre flotte automobile. Cette section présente notre futur service de mise en relation (données de démonstration).
+    </p>
+
+    <!-- Formulaire de recherche & filtres -->
+    <form method="get" action="{{ url_for('location') }}" class="bento-card" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); padding: 24px; border-radius: 20px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px;">
+        <div>
+          <label for="loc-ville" style="display:block; font-size:0.78rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:6px;">Ville</label>
+          <select id="loc-ville" name="ville" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes les villes</option>
+            <option value="Tétouan" {% if filters.ville == 'Tétouan' %}selected{% endif %}>Tétouan</option>
+            <option value="M'diq" {% if filters.ville == "M'diq" %}selected{% endif %}>M'diq</option>
+            <option value="Fnideq" {% if filters.ville == 'Fnideq' %}selected{% endif %}>Fnideq</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="loc-depart" style="display:block; font-size:0.78rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:6px;">Date de départ</label>
+          <input id="loc-depart" type="date" name="date_depart" value="{{ filters.date_depart }}" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+        </div>
+
+        <div>
+          <label for="loc-retour" style="display:block; font-size:0.78rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:6px;">Date de retour</label>
+          <input id="loc-retour" type="date" name="date_retour" value="{{ filters.date_retour }}" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+        </div>
+
+        <div>
+          <label for="loc-marque" style="display:block; font-size:0.78rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:6px;">Marque</label>
+          <select id="loc-marque" name="marque" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes les marques</option>
+            {% for m in marques_dispo %}
+              <option value="{{ m }}" {% if filters.marque == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="loc-modele" style="display:block; font-size:0.78rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:6px;">Modèle</label>
+          <input id="loc-modele" type="text" name="modele" value="{{ filters.modele }}" placeholder="Ex: Clio, Tucson..." style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+        </div>
+
+        <div>
+          <label for="loc-budget" style="display:block; font-size:0.78rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:6px;">Budget max / jour (DH)</label>
+          <input id="loc-budget" type="number" name="budget_jour" value="{{ filters.budget_jour }}" placeholder="Ex: 400" min="100" step="50" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+        </div>
+
+        <div>
+          <label for="loc-motorisation" style="display:block; font-size:0.78rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:6px;">Motorisation</label>
+          <select id="loc-motorisation" name="motorisation" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes</option>
+            <option value="Diesel" {% if filters.motorisation == 'Diesel' %}selected{% endif %}>Diesel</option>
+            <option value="Essence" {% if filters.motorisation == 'Essence' %}selected{% endif %}>Essence</option>
+            <option value="Hybride" {% if filters.motorisation == 'Hybride' %}selected{% endif %}>Hybride</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="loc-transmission" style="display:block; font-size:0.78rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:6px;">Transmission</label>
+          <select id="loc-transmission" name="transmission" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes</option>
+            <option value="Automatique" {% if filters.transmission == 'Automatique' %}selected{% endif %}>Automatique</option>
+            <option value="Manuelle" {% if filters.transmission == 'Manuelle' %}selected{% endif %}>Manuelle</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-top:18px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn-primary">
+            <span class="ms">search</span>
+            <span>Filtrer les véhicules</span>
+          </button>
+          <a href="{{ url_for('location') }}" class="btn-ghost" style="color:#fff; border-color:rgba(255,255,255,0.25);">
+            Réinitialiser
+          </a>
+        </div>
+        <a href="{{ url_for('recherche_ai', mode='location') }}" style="color:#ffb74d; font-weight:700; font-size:0.9rem; display:inline-flex; align-items:center; gap:6px;">
+          <span class="ms" style="font-size:18px;">auto_awesome</span>
+          Essayer la recherche CarFolio AI (Location)
+        </a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section-light" style="padding: 56px 0 88px;">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px;">
+      <div>
+        <h2 style="margin:0 0 6px; font-size:1.6rem; color:#0a1e38;">
+          {{ vehicules|length }} véhicule{% if vehicules|length > 1 %}s{% endif %} en démonstration
+        </h2>
+        <p style="margin:0; color:#475569; font-size:0.95rem;">
+          {% if duree_jours > 1 %}
+            Durée sélectionnée : <strong>{{ duree_jours }} jours</strong> · Estimation totale affichée sur chaque fiche.
+          {% else %}
+            Sélectionnez des dates ci-dessus pour calculer le coût total estimé.
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    {% if vehicules %}
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+        {% for v in vehicules %}
+          <article style="background:#fff; border:1px solid #e2e8f0; border-radius:20px; overflow:hidden; box-shadow:0 12px 30px rgba(10,30,56,0.06); display:flex; flex-direction:column;">
+            <div style="background: linear-gradient(135deg, #0a1e38 0%, #01405b 100%); padding: 22px; color:#fff; position:relative;">
+              <span style="display:inline-block; padding:4px 10px; border-radius:999px; background:rgba(255,159,28,0.2); color:#ffb74d; font-size:0.72rem; font-weight:700; margin-bottom:10px;">
+                {{ v.disponibilite }}
+              </span>
+              <h3 style="margin:0; font-size:1.25rem; font-weight:800;">{{ v.marque }} {{ v.modele }}</h3>
+              <p style="margin:4px 0 0; font-size:0.85rem; color:rgba(255,255,255,0.75);">{{ v.type_vehicule }} · {{ v.annee }} · {{ v.ville }}</p>
+            </div>
+
+            <div style="padding:20px; flex:1; display:flex; flex-direction:column; gap:14px;">
+              <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.82rem; color:#334155;">
+                <span style="background:#f1f5f9; padding:5px 10px; border-radius:8px;">{{ v.motorisation }}</span>
+                <span style="background:#f1f5f9; padding:5px 10px; border-radius:8px;">{{ v.transmission }}</span>
+                <span style="background:#f1f5f9; padding:5px 10px; border-radius:8px;">{{ v.places }} places</span>
+                <span style="background:#f1f5f9; padding:5px 10px; border-radius:8px;">{{ v.consommation }}</span>
+              </div>
+
+              <p style="margin:0; font-size:0.9rem; color:#475569; line-height:1.55;">{{ v.description }}</p>
+
+              <div style="margin-top:auto; padding-top:14px; border-top:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div>
+                  <div style="font-size:1.35rem; font-weight:800; color:#0a1e38;">{{ v.prix_jour }} DH <span style="font-size:0.82rem; font-weight:600; color:#64748b;">/ jour</span></div>
+                  {% if duree_jours > 1 %}
+                    <div style="font-size:0.78rem; color:#01405b; font-weight:700;">Total {{ duree_jours }} j : {{ v.prix_jour * duree_jours }} DH</div>
+                  {% endif %}
+                </div>
+                <a href="{{ url_for('location_detail', vehicule_id=v.id, date_depart=filters.date_depart, date_retour=filters.date_retour) }}" class="btn-primary" style="padding:10px 16px; font-size:0.88rem;">
+                  Voir détails
+                </a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:18px; padding:36px; text-align:center;">
+        <p style="margin:0 0 14px; font-size:1.05rem; color:#334155;">Aucun véhicule de location ne correspond à ces critères.</p>
+        <a href="{{ url_for('location') }}" class="btn-primary">Afficher tous les véhicules</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

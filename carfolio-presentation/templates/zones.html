@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Carte Régionale &amp; Garages Partenaires — Tétouan · M'diq · Fnideq{% endblock %}
+
+{% block content %}
+<section class="subhero">
+  <div class="clouds-layer" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+  <div class="container subhero-inner">
+    <span class="hero-eyebrow reveal-blur">RÉSEAU AGRÉÉ DU LITTORAL NORD</span>
+    <h1 class="reveal-blur" style="--d: .06s">Nos zones d'intervention &amp; ateliers partenaires</h1>
+    <p class="reveal-blur" style="--d: .12s">
+      CarFolio déploie son réseau de contrôle certifié le long de l'axe stratégique Tétouan – M'diq – Fnideq.
+    </p>
+  </div>
+</section>
+
+<section class="sec sec-ice">
+  <div class="container">
+    <div class="bento-3" style="margin-bottom:2.5rem;">
+      {% for key, z in zones.items() %}
+      <article class="bento-card reveal-blur" style="background:#ffffff; --d: {{ '%.2f'|format(loop.index0 * 0.08) }}s">
+        <div>
+          <span class="tech-pill" style="margin-bottom:0.8rem;">{{ z.nom }}</span>
+          <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:0.45rem;">{{ z.titre }}</h3>
+          <p class="bento-desc">{{ z.description }}</p>
+
+          <div class="zone-kpis-grid" style="margin-bottom:1.1rem;">
+            <div class="zone-kpi-box" style="background:var(--bg-ice); border-color:var(--border-light);">
+              <b style="color:var(--ink);">{{ z.garages_count }}</b>
+              <span style="color:var(--muted);">Ateliers agréés</span>
+            </div>
+            <div class="zone-kpi-box" style="background:var(--bg-ice); border-color:var(--border-light);">
+              <b style="color:var(--emerald-deep);">{{ z.controles_realises }}</b>
+              <span style="color:var(--muted);">Véhicules audités</span>
+            </div>
+          </div>
+
+          <div style="display:grid; gap:0.55rem;">
+            {% for g in z.garages %}
+            <div style="padding:0.75rem 0.9rem; border-radius:12px; background:var(--bg-ice); border:1px solid var(--border-light); font-size:0.85rem;">
+              <strong style="display:block; color:var(--ink);">{{ g.nom }}</strong>
+              <span style="color:var(--muted);">{{ g.quartier }} · <b style="color:var(--steel-blue);">{{ g.tel }}</b></span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="protocol-banner reveal-blur">
+      <div class="protocol-banner-note">
+        <span class="ms">home_repair_service</span>
+        <span><strong>Vous êtes garagiste professionnel ?</strong> Rejoignez le réseau CarFolio à Tétouan, M'diq ou Fnideq.</span>
+      </div>
+      <a href="{{ url_for('contact') }}" class="btn-pill-dark">
+        Déposer une candidature <span class="ms">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

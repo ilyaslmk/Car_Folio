@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}{{ vehicule.marque }} {{ vehicule.modele }} — Location Prototype · CarFolio{% endblock %}
+
+{% block content %}
+<section class="section-dark" style="padding-top: 132px; padding-bottom: 52px;">
+  <div class="container">
+    <a href="{{ url_for('location') }}" style="color:rgba(255,255,255,0.75); font-size:0.9rem; display:inline-flex; align-items:center; gap:6px; margin-bottom:18px;">
+      <span class="ms" style="font-size:18px;">arrow_back</span>
+      Retour à l'espace Location
+    </a>
+
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:12px;">
+      <span style="padding:5px 12px; border-radius:999px; background:rgba(255,159,28,0.2); color:#ffb74d; font-size:0.78rem; font-weight:700;">
+        {{ vehicule.disponibilite }}
+      </span>
+      <span style="color:rgba(255,255,255,0.7); font-size:0.88rem;">{{ vehicule.ville }} · {{ vehicule.annee }}</span>
+    </div>
+
+    <h1 style="font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; margin: 0 0 10px; color:#fff;">
+      {{ vehicule.marque }} {{ vehicule.modele }}
+    </h1>
+    <p style="max-width:680px; color:rgba(255,255,255,0.78); margin:0;">
+      {{ vehicule.description }}
+    </p>
+  </div>
+</section>
+
+<section class="section-light" style="padding: 48px 0 88px;">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; align-items: start;">
+      <!-- Colonne gauche : Caractéristiques & Agence -->
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:24px;">
+          <h2 style="margin:0 0 16px; font-size:1.2rem; color:#0a1e38;">Caractéristiques du véhicule</h2>
+          <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:12px; font-size:0.92rem;">
+            <div style="background:#f8fafc; padding:12px; border-radius:12px;">
+              <span style="display:block; font-size:0.75rem; color:#64748b;">Motorisation</span>
+              <strong style="color:#0a1e38;">{{ vehicule.motorisation }}</strong>
+            </div>
+            <div style="background:#f8fafc; padding:12px; border-radius:12px;">
+              <span style="display:block; font-size:0.75rem; color:#64748b;">Transmission</span>
+              <strong style="color:#0a1e38;">{{ vehicule.transmission }}</strong>
+            </div>
+            <div style="background:#f8fafc; padding:12px; border-radius:12px;">
+              <span style="display:block; font-size:0.75rem; color:#64748b;">Catégorie</span>
+              <strong style="color:#0a1e38;">{{ vehicule.type_vehicule }}</strong>
+            </div>
+            <div style="background:#f8fafc; padding:12px; border-radius:12px;">
+              <span style="display:block; font-size:0.75rem; color:#64748b;">Consommation</span>
+              <strong style="color:#0a1e38;">{{ vehicule.consommation }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:24px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <h2 style="margin:0; font-size:1.2rem; color:#0a1e38;">Agence partenaire</h2>
+            <span style="font-size:0.75rem; font-weight:700; color:#b45309; background:#fef3c7; padding:4px 10px; border-radius:999px;">Prototype</span>
+          </div>
+          <p style="margin:0 0 6px; font-weight:700; color:#0a1e38;">{{ vehicule.agence.nom }}</p>
+          <p style="margin:0 0 6px; font-size:0.9rem; color:#475569;">{{ vehicule.agence.adresse }}</p>
+          <p style="margin:0; font-size:0.82rem; color:#64748b;">
+            CarFolio agit uniquement comme intermédiaire de mise en relation et ne possède pas sa propre flotte.
+          </p>
+        </div>
+      </div>
+
+      <!-- Colonne droite : Récapitulatif & Demande de réservation -->
+      <div style="background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:24px; box-shadow:0 16px 36px rgba(10,30,56,0.08);">
+        <h2 style="margin:0 0 6px; font-size:1.25rem; color:#0a1e38;">Demande de réservation (Prototype)</h2>
+        <p style="margin:0 0 18px; font-size:0.88rem; color:#64748b;">
+          Tarif journalier : <strong style="color:#0a1e38;">{{ vehicule.prix_jour }} DH / jour</strong>
+        </p>
+
+        <form method="post" action="{{ url_for('location_detail', vehicule_id=vehicule.id) }}" id="rentalBookingForm">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px;">
+            <div>
+              <label for="book-depart" style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:5px;">Date de départ</label>
+              <input id="book-depart" type="date" name="date_depart" value="{{ date_depart }}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:10px;">
+            </div>
+            <div>
+              <label for="book-retour" style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:5px;">Date de retour</label>
+              <input id="book-retour" type="date" name="date_retour" value="{{ date_retour }}" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:10px;">
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.9rem; color:#475569; margin-bottom:6px;">
+              <span>Durée estimée</span>
+              <strong id="calcDays">{{ duree_jours }} jour{% if duree_jours > 1 %}s{% endif %}</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:1.05rem; color:#0a1e38; font-weight:800;">
+              <span>Total estimé</span>
+              <span id="calcTotal">{{ prix_total }} DH</span>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label for="book-nom" style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:5px;">Nom complet *</label>
+            <input id="book-nom" type="text" name="nom" required placeholder="Votre nom" style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;">
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label for="book-tel" style="display:block; font-size:0.8rem; font-weight:700; color:#334155; margin-bottom:5px;">Téléphone *</label>
+            <input id="book-tel" type="tel" name="telephone" required placeholder="+212 6 ..." style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px;">
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+            <span>Envoyer une demande (Prototype)</span>
+            <span class="ms">arrow_forward</span>
+          </button>
+          <p style="margin:10px 0 0; font-size:0.78rem; color:#64748b; text-align:center;">
+            Aucune réservation réelle n'est confirmée à ce stade.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const dailyRate = {{ vehicule.prix_jour }};
+  const d1 = document.getElementById('book-depart');
+  const d2 = document.getElementById('book-retour');
+  const calcDays = document.getElementById('calcDays');
+  const calcTotal = document.getElementById('calcTotal');
+  function updateTotal() {
+    if (!d1.value || !d2.value) return;
+    const start = new Date(d1.value);
+    const end = new Date(d2.value);
+    const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+    if (diff > 0) {
+      calcDays.textContent = diff + (diff > 1 ? ' jours' : ' jour');
+      calcTotal.textContent = (diff * dailyRate) + ' DH';
+    }
+  }
+  if (d1 && d2) {
+    d1.addEventListener('change', updateTotal);
+    d2.addEventListener('change', updateTotal);
+  }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}À Propos de CarFolio — Notre Histoire &amp; Vision{% endblock %}
+
+{% block content %}
+<section class="subhero">
+  <div class="clouds-layer" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+  <div class="container subhero-inner">
+    <span class="hero-eyebrow reveal-blur">QUI SOMMES-NOUS</span>
+    <h1 class="reveal-blur" style="--d: .06s">Rétablir la confiance sur le marché de l'occasion</h1>
+    <p class="reveal-blur" style="--d: .12s">
+      CarFolio est né d'un constat terrain partagé par des milliers d'automobilistes marocains : acheter une voiture d'occasion ne devrait jamais être un pari. Notre réponse : un audit physique neutre, traçable et obligatoire.
+    </p>
+
+    <div class="sub-stats-grid reveal-blur" style="--d: .18s">
+      <div class="sub-stat-card">
+        <b data-count="{{ total_controles }}">{{ total_controles }}</b>
+        <span>contrôles réalisés</span>
+      </div>
+      <div class="sub-stat-card">
+        <b data-count="{{ total_garages }}">{{ total_garages }}</b>
+        <span>ateliers partenaires</span>
+      </div>
+      <div class="sub-stat-card">
+        <b data-count="42">42</b>
+        <span>points d'audit</span>
+      </div>
+      <div class="sub-stat-card">
+        <b data-count="3">3</b>
+        <span>villes couvertes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="container">
+    <div class="contact-layout" style="align-items:center;">
+      <div class="reveal-blur">
+        <span class="eyebrow">LE CONSTAT</span>
+        <h2 class="sec-h2">Un marché opaque, <span class="tone-muted">des acheteurs exposés</span></h2>
+        <p class="sec-lead" style="margin-bottom:1.5rem;">
+          Dans l'axe <strong>Tétouan – M'diq – Fnideq</strong>, le marché de l'occasion est très actif, mais les transactions entre particuliers restent exposées à trois risques majeurs.
+        </p>
+        <div class="direct-rows">
+          <div class="direct-row">
+            <span class="dot-medallion sm"><span class="ms">speed</span></span>
+            <div>
+              <b>Compteurs trafiqués</b>
+              <span>Un kilométrage artificiellement réduit avant la vente pour gonfler la cote.</span>
+            </div>
+          </div>
+          <div class="direct-row">
+            <span class="dot-medallion sm"><span class="ms">car_crash</span></span>
+            <div>
+              <b>Vices cachés &amp; réparations maquillées</b>
+              <span>Chocs structurels dissimulés sous une couche de peinture fraîche et un mastic discret.</span>
+            </div>
+          </div>
+          <div class="direct-row">
+            <span class="dot-medallion sm"><span class="ms">gavel</span></span>
+            <div>
+              <b>Litiges administratifs</b>
+              <span>Gage non levé, carte grise non conforme ou documents incomplets lors de la cession.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal-blur" style="--d: .1s">
+        <span class="eyebrow" style="margin-bottom:0.4rem;">OBSERVATIONS TERRAIN</span>
+        <h3>Anomalies les plus fréquentes</h3>
+        <p>Répartition des défauts bloquants relevés sur les véhicules présentés à l'audit.</p>
+        <div class="about-bars">
+          <div>
+            <div class="bar-label"><span>Compteur trafiqué</span><b>42%</b></div>
+            <div class="bar-track"><span class="bar-fill" style="--w:42%;"></span></div>
+          </div>
+          <div>
+            <div class="bar-label"><span>Châssis réparé / maquillé</span><b>31%</b></div>
+            <div class="bar-track"><span class="bar-fill bar-fill-navy" style="--w:31%;"></span></div>
+          </div>
+          <div>
+            <div class="bar-label"><span>Litige administratif</span><b>18%</b></div>
+            <div class="bar-track"><span class="bar-fill bar-fill-red" style="--w:18%;"></span></div>
+          </div>
+          <div>
+            <div class="bar-label"><span>Vice mécanique majeur</span><b>9%</b></div>
+            <div class="bar-track"><span class="bar-fill bar-fill-slate" style="--w:9%;"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-ice">
+  <div class="container">
+    <div class="sec-head center reveal-blur">
+      <span class="eyebrow">NOTRE RAISON D'ÊTRE</span>
+      <h2 class="sec-h2">Trois piliers, <span class="tone-muted">zéro compromis</span></h2>
+    </div>
+    <div class="bento-3">
+      <article class="bento-card reveal-blur" style="background:#ffffff;">
+        <div>
+          <span class="dot-medallion"><span class="ms">balance</span></span>
+          <h3 style="margin:1rem 0 0.5rem; font-weight:800;">Neutralité absolue</h3>
+          <p class="bento-desc" style="margin-bottom:0;">Nous n'achetons ni ne revendons aucune voiture. Notre seul produit est la vérité technique du véhicule.</p>
+        </div>
+      </article>
+      <article class="bento-card reveal-blur" style="--d: .08s; background:#ffffff;">
+        <div>
+          <span class="dot-medallion"><span class="ms">biotech</span></span>
+          <h3 style="margin:1rem 0 0.5rem; font-weight:800;">Rigueur du protocole</h3>
+          <p class="bento-desc" style="margin-bottom:0;">42 points de contrôle, relevé kilométrique scellé et mesure micrométrique de la peinture.</p>
+        </div>
+      </article>
+      <article class="bento-card reveal-blur" style="--d: .16s; background:#ffffff;">
+        <div>
+          <span class="dot-medallion"><span class="ms">qr_code_2</span></span>
+          <h3 style="margin:1rem 0 0.5rem; font-weight:800;">Traçabilité numérique</h3>
+          <p class="bento-desc" style="margin-bottom:0;">Un Passeport Numérique infalsifiable avec QR Code consultable avant même de se déplacer.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bottom-cta-sec">
+  <div class="container">
+    <div class="sky-cta-card reveal-blur">
+      <div class="clouds-layer" aria-hidden="true">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+      </div>
+      <h2 class="hero-h2">Prêt à acheter ou vendre <span>en toute confiance ?</span></h2>
+      <div class="sky-cta-actions">
+        <a href="{{ url_for('contact') }}" class="btn-pill-dark">
+          PRENDRE RENDEZ-VOUS <span class="ms">arrow_forward</span>
+        </a>
+        <a href="{{ url_for('operations') }}" class="sky-cta-mail">Découvrir les 42 points →</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

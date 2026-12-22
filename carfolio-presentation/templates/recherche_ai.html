@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}CarFolio AI — Recherche Automobile Intelligente{% endblock %}
+
+{% block content %}
+<section class="section-dark" style="padding-top: 132px; padding-bottom: 56px;">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:14px;">
+      <span class="eyebrow" style="margin-bottom:0;">CARFOLIO AI · MOTEUR DE RECOMMANDATION</span>
+      <span style="display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:rgba(56,189,248,0.16); color:#7dd3fc; font-size:0.78rem; font-weight:700;">
+        <span class="ms" style="font-size:16px;">auto_awesome</span>
+        Analyse par critères &amp; langage naturel
+      </span>
+    </div>
+    <h1 style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.12; margin: 0 0 12px; color:#fff;">
+      Trouvez votre véhicule idéal avec CarFolio AI
+    </h1>
+    <p style="max-width:740px; color:rgba(255,255,255,0.78); font-size:1.02rem; line-height:1.65; margin:0 0 24px;">
+      Décrivez votre besoin en langage naturel ou affinez vos critères ci-dessous. Notre moteur analyse nos données de démonstration (achat certifié ou location prototype) pour classer les meilleures correspondances.
+    </p>
+
+    <form method="get" action="{{ url_for('recherche_ai') }}" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:24px;">
+      <div style="margin-bottom:16px;">
+        <label for="ai-q" style="display:block; font-size:0.82rem; font-weight:700; color:rgba(255,255,255,0.85); margin-bottom:8px;">
+          Décrivez votre besoin en langage naturel
+        </label>
+        <input id="ai-q" type="text" name="q" value="{{ criteria.q }}"
+               placeholder="Ex : Je cherche une voiture automatique, économique, familiale, avec un budget maximum de 150 000 DH."
+               style="width:100%; padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,0.22); background:#0a1e38; color:#fff; font-size:1rem;">
+      </div>
+
+      <!-- Suggestions intelligentes -->
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; align-items:center;">
+        <span style="font-size:0.78rem; color:rgba(255,255,255,0.65);">Suggestions :</span>
+        {% for s in suggestions %}
+          <a href="{{ url_for('recherche_ai', q=s) }}" style="font-size:0.78rem; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,0.08); color:#e2e8f0; border:1px solid rgba(255,255,255,0.14); text-decoration:none;">
+            {{ s }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap:12px;">
+        <div>
+          <label for="ai-mode" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Type de recherche</label>
+          <select id="ai-mode" name="mode" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="achat" {% if criteria.mode == 'achat' %}selected{% endif %}>Achat (Occasion certifiée)</option>
+            <option value="location" {% if criteria.mode == 'location' %}selected{% endif %}>Location (Prototype)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ai-budget" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Budget max (DH)</label>
+          <input id="ai-budget" type="number" name="budget" value="{{ criteria.budget }}" placeholder="Ex: 150000 ou 400" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+        </div>
+
+        <div>
+          <label for="ai-marque" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Marque</label>
+          <select id="ai-marque" name="marque" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes</option>
+            {% for b in brands %}
+              <option value="{{ b.nom }}" {% if criteria.marque == b.nom %}selected{% endif %}>{{ b.nom }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="ai-modele" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Modèle</label>
+          <input id="ai-modele" type="text" name="modele" value="{{ criteria.modele }}" placeholder="Ex: Duster, Clio..." style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+        </div>
+
+        <div>
+          <label for="ai-km" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Kilométrage max (Achat)</label>
+          <input id="ai-km" type="number" name="km_max" value="{{ criteria.km_max }}" placeholder="Ex: 60000" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+        </div>
+
+        <div>
+          <label for="ai-motor" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Motorisation</label>
+          <select id="ai-motor" name="motorisation" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes</option>
+            <option value="Diesel" {% if criteria.motorisation == 'Diesel' %}selected{% endif %}>Diesel</option>
+            <option value="Essence" {% if criteria.motorisation == 'Essence' %}selected{% endif %}>Essence</option>
+            <option value="Hybride" {% if criteria.motorisation == 'Hybride' %}selected{% endif %}>Hybride</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ai-trans" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Transmission</label>
+          <select id="ai-trans" name="transmission" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes</option>
+            <option value="Automatique" {% if criteria.transmission == 'Automatique' %}selected{% endif %}>Automatique</option>
+            <option value="Manuelle" {% if criteria.transmission == 'Manuelle' %}selected{% endif %}>Manuelle</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ai-ville" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Ville</label>
+          <select id="ai-ville" name="ville" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes</option>
+            <option value="Tétouan" {% if criteria.ville == 'Tétouan' %}selected{% endif %}>Tétouan</option>
+            <option value="M'diq" {% if criteria.ville == "M'diq" %}selected{% endif %}>M'diq</option>
+            <option value="Fnideq" {% if criteria.ville == 'Fnideq' %}selected{% endif %}>Fnideq</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ai-type" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Type de véhicule</label>
+          <select id="ai-type" name="type_vehicule" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Tous</option>
+            <option value="Citadine" {% if criteria.type_vehicule == 'Citadine' %}selected{% endif %}>Citadine</option>
+            <option value="Compacte" {% if criteria.type_vehicule == 'Compacte' %}selected{% endif %}>Compacte</option>
+            <option value="Berline" {% if criteria.type_vehicule == 'Berline' %}selected{% endif %}>Berline</option>
+            <option value="SUV" {% if criteria.type_vehicule == 'SUV' %}selected{% endif %}>SUV</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ai-usage" style="display:block; font-size:0.76rem; font-weight:700; color:rgba(255,255,255,0.75); margin-bottom:5px;">Utilisation principale</label>
+          <select id="ai-usage" name="usage" style="width:100%; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#0a1e38; color:#fff;">
+            <option value="">Toutes</option>
+            <option value="ville" {% if criteria.usage == 'ville' %}selected{% endif %}>Ville</option>
+            <option value="famille" {% if criteria.usage == 'famille' %}selected{% endif %}>Famille</option>
+            <option value="voyage" {% if criteria.usage == 'voyage' %}selected{% endif %}>Voyage</option>
+            <option value="travail" {% if criteria.usage == 'travail' %}selected{% endif %}>Travail</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px;">
+        <button type="submit" class="btn-primary">
+          <span class="ms">auto_awesome</span>
+          <span>Trouver ma voiture avec CarFolio AI</span>
+        </button>
+        <a href="{{ url_for('recherche_ai') }}" class="btn-ghost" style="color:#fff; border-color:rgba(255,255,255,0.25);">
+          Réinitialiser les critères
+        </a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section-light" style="padding: 52px 0 88px;">
+  <div class="container">
+    <div style="margin-bottom:24px;">
+      <h2 style="margin:0 0 6px; font-size:1.55rem; color:#0a1e38;">
+        Recommandations CarFolio AI — Mode {{ 'Location (Prototype)' if effective_mode == 'location' else 'Achat Certifié' }}
+      </h2>
+      <p style="margin:0; color:#475569; font-size:0.95rem;">
+        {{ results|length }} véhicule{% if results|length > 1 %}s{% endif %} classé{% if results|length > 1 %}s{% endif %} par compatibilité avec vos critères.
+      </p>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap:22px;">
+      {% for item in results %}
+        {% set v = item.vehicule %}
+        <article style="background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:22px; box-shadow:0 10px 28px rgba(10,30,56,0.06); display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+            <div>
+              <span style="font-size:0.75rem; font-weight:700; color:#64748b;">{{ v.type_vehicule }} · {{ v.annee }} · {{ v.ville }}</span>
+              <h3 style="margin:4px 0 0; font-size:1.25rem; font-weight:800; color:#0a1e38;">{{ v.marque }} {{ v.modele }}</h3>
+            </div>
+            <span style="padding:6px 12px; border-radius:999px; background:{% if item.compatibility >= 80 %}#dcfce7; color:#166534{% elif item.compatibility >= 60 %}#fef3c7; color:#92400e{% else %}#f1f5f9; color:#475569{% endif %}; font-size:0.82rem; font-weight:800; white-space:nowrap;">
+              {{ item.compatibility }}% compatible
+            </span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; font-size:0.82rem; color:#334155;">
+            <span style="background:#f1f5f9; padding:5px 10px; border-radius:8px;">{{ v.motorisation }}</span>
+            <span style="background:#f1f5f9; padding:5px 10px; border-radius:8px;">{{ v.transmission }}</span>
+            {% if item.mode == 'achat' %}
+              <span style="background:#f1f5f9; padding:5px 10px; border-radius:8px;">{{ "{:,}".format(v.kilometrage).replace(",", " ") }} km</span>
+            {% else %}
+              <span style="background:#f1f5f9; padding:5px 10px; border-radius:8px;">{{ v.places }} places</span>
+            {% endif %}
+          </div>
+
+          <div style="background:#f8fafc; border-left:3px solid #01405b; padding:12px 14px; border-radius:10px;">
+            <strong style="display:block; font-size:0.78rem; color:#01405b; margin-bottom:4px;">Pourquoi ce choix :</strong>
+            <ul style="margin:0; padding-left:18px; font-size:0.86rem; color:#334155;">
+              {% for r in item.reasons %}
+                <li>{{ r }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div style="margin-top:auto; padding-top:12px; border-top:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="font-size:1.25rem; font-weight:800; color:#0a1e38;">
+              {% if item.mode == 'location' %}
+                {{ v.prix_jour }} DH <span style="font-size:0.8rem; font-weight:600; color:#64748b;">/ jour</span>
+              {% else %}
+                {{ "{:,}".format(v.prix).replace(",", " ") }} DH
+              {% endif %}
+            </div>
+            {% if item.mode == 'location' %}
+              <a href="{{ url_for('location_detail', vehicule_id=v.id) }}" class="btn-primary" style="padding:9px 14px; font-size:0.85rem;">
+                Voir la location
+              </a>
+            {% else %}
+              <span style="font-size:0.76rem; font-weight:700; color:#01405b; background:#e0f2fe; padding:5px 10px; border-radius:999px;">
+                {{ v.badge }}
+              </span>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

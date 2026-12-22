@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Le Protocole d'Audit CarFolio — Les 42 Points de Contrôle Obligatoires{% endblock %}
+
+{% block content %}
+<section class="subhero">
+  <div class="clouds-layer" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+  </div>
+  <div class="container subhero-inner">
+    <span class="hero-eyebrow reveal-blur">PROTOCOLE D'AUDIT PRÉ-PUBLICATION</span>
+    <h1 class="reveal-blur" style="--d: .06s">Les 5 opérations &amp; 42 points de contrôle</h1>
+    <p class="reveal-blur" style="--d: .12s">
+      Liste exhaustive des vérifications physiques, électroniques et administratives que chaque véhicule doit valider en atelier agréé avant sa mise en ligne.
+    </p>
+  </div>
+</section>
+
+<section class="sec sec-ice">
+  <div class="container">
+    <div class="op-cards-wrap">
+      {% for op in operations %}
+      <article class="op-card reveal-blur" style="--d: {{ '%.2f'|format(loop.index0 * 0.05) }}s">
+        <div class="op-step-number">
+          <span class="num">0{{ op.etape }}</span>
+          <span class="txt">Étape</span>
+        </div>
+        <div>
+          <div class="op-card-header">
+            <h3>{{ op.nom }}</h3>
+            <span class="tech-pill">{{ op.badge }}</span>
+          </div>
+          <p style="color:var(--muted); font-size:0.94rem;">{{ op.description }}</p>
+          <ul class="op-checklist-grid">
+            {% for pt in op.points %}
+            <li>
+              <span class="ms" style="font-size:18px; color:var(--emerald-deep);">check_circle</span>
+              <span>{{ pt }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="bottom-cta-sec">
+  <div class="container">
+    <div class="sky-cta-card reveal-blur">
+      <div class="clouds-layer" aria-hidden="true">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+      </div>
+      <h2 class="hero-h2">Obtenez votre Passeport <span>en 45 minutes.</span></h2>
+      <div class="sky-cta-actions">
+        <a href="{{ url_for('contact') }}" class="btn-pill-dark">
+          PLANIFIER UN CONTRÔLE <span class="ms">arrow_forward</span>
+        </a>
+        <a href="{{ url_for('zones') }}" class="sky-cta-mail">Voir nos ateliers à Tétouan · M'diq · Fnideq</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

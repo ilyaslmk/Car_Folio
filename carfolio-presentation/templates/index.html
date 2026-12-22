@@ -1,0 +1,1292 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set total_garages = zones.values() | sum(attribute='garages_count') %}
+{% set total_controles = zones.values() | sum(attribute='controles_realises') %}
+
+<!-- ======================================================================
+     1. ATMOSPHERIC SKY HERO
+     ====================================================================== -->
+<section class="hero-sky" id="hero">
+  <div class="hero-car-stage" data-hero-car aria-hidden="true">
+    <canvas></canvas>
+  </div>
+
+  <div class="container hero-inner">
+    <span class="hero-eyebrow reveal-blur">TIERS DE CONFIANCE AUTOMOBILE · NORD DU MAROC</span>
+    <h1 class="hero-h1 reveal-blur" style="--d: .06s">
+      L'AUDIT AUTOMOBILE,<br>
+      CERTIFIÉ EN 45 MIN.
+    </h1>
+    <p class="hero-sub reveal-blur" style="--d: .12s">
+      Protocole d'inspection physique en 42 points conçu pour sécuriser les transactions d'occasion à Tétouan, M'diq et Fnideq — zéro compteur trafiqué, zéro vice caché.
+    </p>
+
+    <div class="hero-pills-grid reveal-blur" style="--d: .18s">
+      <div class="hero-glass-pill">
+        <span class="ms">rule</span>
+        <div>
+          <b>42 Points</b>
+          <span>Contrôle complet sur pont &amp; valise OBD</span>
+        </div>
+      </div>
+      <div class="hero-glass-pill">
+        <span class="ms">timelapse</span>
+        <div>
+          <b>45 Minutes</b>
+          <span>Audit rapide avec passeport numérique</span>
+        </div>
+      </div>
+      <div class="hero-glass-pill">
+        <span class="ms">balance</span>
+        <div>
+          <b>100% Neutre</b>
+          <span>Aucun achat ni revente de véhicule</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-ctas reveal-blur" style="--d: .24s">
+      <button type="button" class="btn-pill-dark" data-open-chat>
+        Planifier un Audit <span class="ms">arrow_forward</span>
+      </button>
+      <a href="#approche" class="btn-pill-glass">
+        Découvrir le Protocole
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     2. TRUST & COVERAGE MARQUEE STRIP
+     ====================================================================== -->
+<section class="marquee-strip" id="recognition-strip" aria-label="Garanties et couverture du réseau">
+  <div class="marquee-label">RÉSEAU AGRÉÉ &amp; STANDARDS DE CERTIFICATION</div>
+
+  <div class="marquee-row">
+    <div class="marquee-track">
+      <span class="marquee-badge highlight"><span class="ms">location_on</span> Tétouan · Hub Métropolitain</span>
+      <span class="marquee-badge"><span class="ms">location_on</span> M'diq · Antenne Côtière A7</span>
+      <span class="marquee-badge"><span class="ms">location_on</span> Fnideq · Pôle Bab Sebta</span>
+      <span class="marquee-badge highlight"><span class="ms">verified</span> 42 Points de Contrôle Physiques</span>
+      <span class="marquee-badge"><span class="ms">memory</span> Extraction ECU / BSI Anti-Fraude</span>
+      <span class="marquee-badge"><span class="ms">straighten</span> Mesure Peinture au Micromètre</span>
+      <span class="marquee-badge highlight"><span class="ms">qr_code_2</span> Passeport Numérique Infalsifiable</span>
+      <span class="marquee-badge"><span class="ms">balance</span> Zéro Conflit d'Intérêt</span>
+      <!-- Duplicated for seamless infinite marquee -->
+      <span class="marquee-badge highlight"><span class="ms">location_on</span> Tétouan · Hub Métropolitain</span>
+      <span class="marquee-badge"><span class="ms">location_on</span> M'diq · Antenne Côtière A7</span>
+      <span class="marquee-badge"><span class="ms">location_on</span> Fnideq · Pôle Bab Sebta</span>
+      <span class="marquee-badge highlight"><span class="ms">verified</span> 42 Points de Contrôle Physiques</span>
+      <span class="marquee-badge"><span class="ms">memory</span> Extraction ECU / BSI Anti-Fraude</span>
+      <span class="marquee-badge"><span class="ms">straighten</span> Mesure Peinture au Micromètre</span>
+      <span class="marquee-badge highlight"><span class="ms">qr_code_2</span> Passeport Numérique Infalsifiable</span>
+      <span class="marquee-badge"><span class="ms">balance</span> Zéro Conflit d'Intérêt</span>
+    </div>
+  </div>
+
+  <div class="marquee-row reverse">
+    <div class="marquee-track">
+      <span class="marquee-badge"><span class="ms">home_work</span> {{ total_garages }} Ateliers Partenaires Agréés</span>
+      <span class="marquee-badge highlight"><span class="ms">fact_check</span> {{ total_controles }}+ Véhicules Audités</span>
+      <span class="marquee-badge"><span class="ms">gavel</span> Vérification Carte Grise &amp; Non-Gage</span>
+      <span class="marquee-badge"><span class="ms">car_repair</span> Inspection Soubassements &amp; Longerons</span>
+      <span class="marquee-badge highlight"><span class="ms">photo_camera</span> Cliché Compteur Scellé</span>
+      <span class="marquee-badge"><span class="ms">timer</span> Délivré en 45 Minutes</span>
+      <span class="marquee-badge"><span class="ms">home_work</span> {{ total_garages }} Ateliers Partenaires Agréés</span>
+      <span class="marquee-badge highlight"><span class="ms">fact_check</span> {{ total_controles }}+ Véhicules Audités</span>
+      <span class="marquee-badge"><span class="ms">gavel</span> Vérification Carte Grise &amp; Non-Gage</span>
+      <span class="marquee-badge"><span class="ms">car_repair</span> Inspection Soubassements &amp; Longerons</span>
+      <span class="marquee-badge highlight"><span class="ms">photo_camera</span> Cliché Compteur Scellé</span>
+      <span class="marquee-badge"><span class="ms">timer</span> Délivré en 45 Minutes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     3. THE PROBLEM — INTERACTIVE VEHICLE DIAGNOSTIC STAGE
+     ====================================================================== -->
+<!-- CarFolio AI & Location Automobile (Prototype) -->
+<section class="sec" id="carfolio-ai">
+  <div class="container">
+    <div class="sec-head reveal-blur">
+      <span class="eyebrow">CARFOLIO AI &amp; LOCATION</span>
+      <h2 class="sec-h2">
+        Recherche Intelligente <span class="tone-muted">Achat &amp; Location</span>
+      </h2>
+      <p class="sec-lead">
+        Décrivez votre besoin en langage naturel ou choisissez entre l'achat certifié et notre futur espace de location automobile (prototype).
+      </p>
+    </div>
+
+    <div class="cf-ai-panel reveal-stagger" style="margin-bottom: 28px;">
+      <form method="get" action="{{ url_for('recherche_ai') }}">
+        <div class="cf-form-grid">
+          <div class="cf-field-wide">
+            <label for="home-ai-q" class="cf-label">Besoin en langage naturel</label>
+            <input id="home-ai-q" type="text" name="q" class="cf-input" placeholder="Ex : Voiture automatique, économique, familiale, max 150 000 DH">
+          </div>
+          <div>
+            <label for="home-ai-mode" class="cf-label">Achat ou Location</label>
+            <select id="home-ai-mode" name="mode" class="cf-input">
+              <option value="achat">Achat certifié</option>
+              <option value="location">Location (Prototype)</option>
+            </select>
+          </div>
+          <div>
+            <label for="home-ai-ville" class="cf-label">Ville</label>
+            <select id="home-ai-ville" name="ville" class="cf-input">
+              <option value="">Toutes</option>
+              <option value="Tétouan">Tétouan</option>
+              <option value="M'diq">M'diq</option>
+              <option value="Fnideq">Fnideq</option>
+            </select>
+          </div>
+          <div>
+            <button type="submit" class="btn-pill-dark" style="width:100%; justify-content:center;">
+              <span class="ms">auto_awesome</span>
+              <span>Trouver ma voiture avec CarFolio AI</span>
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="cf-ai-footer">
+        <a href="{{ url_for('recherche_ai') }}" class="cf-link-accent">
+          <span class="ms" style="font-size:18px;">tune</span>
+          <span>Ouvrir la recherche avancée CarFolio AI</span>
+        </a>
+        <a href="{{ url_for('location') }}" class="cf-link-accent">
+          <span class="ms" style="font-size:18px;">directions_car</span>
+          <span>Découvrir l'espace Location (Prototype)</span>
+          <span class="ms" style="font-size:18px;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Logos des marques cliquables (static/img/brands/) -->
+    <div class="reveal-stagger">
+      <p style="margin:0 0 12px; font-size:0.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">
+        Filtrer par marque
+      </p>
+      <div class="cf-brand-grid">
+        {% for b in brands %}
+          <a href="{{ url_for('recherche_ai', marque=b.nom) }}" class="cf-brand-tile">
+            <img src="{{ url_for('static', filename=b.logo) }}" alt="{{ b.nom }}" onerror="this.style.display='none';">
+            <span>{{ b.nom }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="probleme">
+  <div class="container">
+    <div class="sec-head reveal-blur">
+      <span class="eyebrow">LE CONSTAT DU MARCHÉ</span>
+      <h2 class="sec-h2">
+        L'Achat d'Occasion Informel <span class="tone-muted">Est Trop Risqué</span>
+      </h2>
+      <p class="sec-lead">
+        Dans l'axe Tétouan – M'diq – Fnideq, la majorité des transactions s'appuient sur la parole du vendeur. Cliquez sur un point critique ci-dessous pour inspecter les anomalies bloquantes détectées chaque semaine.
+      </p>
+    </div>
+
+    <div class="problem-stage reveal-blur" style="--d: .08s">
+      <div class="blueprint-wrap">
+        <div class="blueprint-grid-bg" aria-hidden="true"></div>
+
+        <div class="car-model-stage" data-car-viewer aria-label="Modèle 3D interactif du véhicule">
+          <canvas class="car-model-canvas" aria-hidden="true"></canvas>
+          <div class="car-model-loading" data-car-loading role="status">Chargement du modèle 3D…</div>
+        </div>
+
+        <!-- Clean Architectural Vehicle Diagnostic Blueprint SVG -->
+        <svg class="car-blueprint-svg" data-car-fallback viewBox="0 0 800 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma diagnostic automobile CarFolio">
+          <path d="M90 205 H710" stroke="#CBD8E2" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M125 182 C132 142 162 126 225 120 L318 76 C362 58 465 56 530 78 L618 118 C662 126 686 144 692 182" stroke="#13263A" stroke-width="3" fill="rgba(255,255,255,0.88)"/>
+          <path d="M250 120 L328 84 C368 70 458 68 518 86 L588 120 Z" stroke="#226F99" stroke-width="2" fill="rgba(0,194,255,0.08)"/>
+          <line x1="418" y1="73" x2="418" y2="120" stroke="#226F99" stroke-width="2"/>
+          <line x1="125" y1="182" x2="692" y2="182" stroke="#13263A" stroke-width="3"/>
+          <circle cx="222" cy="186" r="42" fill="#FFFFFF" stroke="#13263A" stroke-width="3"/>
+          <circle cx="222" cy="186" r="22" stroke="#226F99" stroke-width="2"/>
+          <circle cx="585" cy="186" r="42" fill="#FFFFFF" stroke="#13263A" stroke-width="3"/>
+          <circle cx="585" cy="186" r="22" stroke="#226F99" stroke-width="2"/>
+          <!-- Diagnostic Scan Ring -->
+          <circle cx="330" cy="108" r="14" stroke="#FF6568" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="510" cy="138" r="14" stroke="#00C2FF" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="195" cy="150" r="14" stroke="#00C2FF" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="620" cy="152" r="14" stroke="#00C2FF" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>
+
+        <button type="button" class="hotspot-pin is-danger is-active pin-ecu"
+                data-hotspot-badge="ALERTE FRAUDE · 42%"
+                data-hotspot-text="Compteur &amp; calculateur ECU/BSI : reculs kilométriques de 50 000 à 120 000 km détectés avant publication.">
+          <span>Compteur &amp; ECU</span>
+          <span class="hotspot-tag">le problème</span>
+        </button>
+
+        <button type="button" class="hotspot-pin pin-chassis"
+                data-hotspot-badge="STRUCTURE · 31%"
+                data-hotspot-text="Châssis &amp; peinture : le micromètre révèle les zones mastiquées, longerons redressés ou repeintes après choc.">
+          <span>Châssis &amp; Peinture</span>
+        </button>
+
+        <button type="button" class="hotspot-pin pin-engine"
+                data-hotspot-badge="ORGANES · 9%"
+                data-hotspot-text="Moteur &amp; liaison au sol : défauts OBD effacés, fuites sous carter, embrayage usé ou pneus hors tolérance.">
+          <span>Moteur &amp; Pont</span>
+        </button>
+
+        <button type="button" class="hotspot-pin pin-docs"
+                data-hotspot-badge="CONFORMITÉ · 18%"
+                data-hotspot-text="Carte grise &amp; VIN : discordance de gravage châssis, opposition judiciaire ou gage bancaire non levé.">
+          <span>Papiers &amp; VIN</span>
+        </button>
+      </div>
+
+      <div class="hotspot-readout" aria-live="polite">
+        <span class="hotspot-readout-badge" id="hotspotBadge">ALERTE FRAUDE · 42%</span>
+        <p class="hotspot-readout-text" id="hotspotText">
+          Compteur &amp; calculateur ECU/BSI : reculs kilométriques de 50 000 à 120 000 km détectés avant publication.
+        </p>
+        <a href="#approche" class="btn-pill-light" style="padding:0.55rem 1.05rem; font-size:0.82rem;">
+          Voir la solution <span class="ms">arrow_downward</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="problem-stats-grid reveal-blur" style="--d: .14s">
+      <div class="problem-stat-card">
+        <div class="problem-stat-val">42 %</div>
+        <div class="problem-stat-label">Compteurs altérés</div>
+        <p class="problem-stat-desc">Part des anomalies bloquantes liées au kilométrage incohérent entre compteur et ECU.</p>
+      </div>
+      <div class="problem-stat-card">
+        <div class="problem-stat-val">31 %</div>
+        <div class="problem-stat-label">Chocs maquillés</div>
+        <p class="problem-stat-desc">Réparations structurelles ou mastic dissimulé sous une peinture récente.</p>
+      </div>
+      <div class="problem-stat-card">
+        <div class="problem-stat-val">0 DH</div>
+        <div class="problem-stat-label">Conflit d'intérêt CarFolio</div>
+        <p class="problem-stat-desc">Nous n'achetons ni ne revendons de voiture : notre seul produit est la vérité technique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     4. THE CIRCULAR SHIFT — DARK OCEAN ORBITAL STAGE
+     ====================================================================== -->
+<section class="sec-dark" id="approche">
+  <div class="seam-top" aria-hidden="true"></div>
+  <div class="seam-bottom" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="shift-layout shift-stage" id="shiftStage">
+      <div class="reveal-blur">
+        <span class="eyebrow">LA RÉPONSE CARFOLIO</span>
+        <h2 class="sec-h2">
+          Du Doute <span class="tone-muted">à la Preuve Vérifiable</span>
+        </h2>
+        <p class="sec-lead">
+          Comparez une vente informelle classique au cycle de certification circulaire CarFolio : chaque étape alimente un passeport numérique infalsifiable.
+        </p>
+
+        <div class="segmented-toggle" role="tablist" aria-label="Mode de transaction">
+          <button type="button" class="seg-btn" data-shift-mode="linear" role="tab" aria-selected="false">Vente Informelle</button>
+          <button type="button" class="seg-btn is-active" data-shift-mode="circular" role="tab" aria-selected="true">Protocole CarFolio</button>
+        </div>
+
+        <div class="shift-copy-panel" id="shiftPanel">
+          <h3 id="shiftTitle">Certification Circulaire en 45 min</h3>
+          <p id="shiftDesc">
+            Le véhicule passe en atelier agréé avant toute publication. Les données terrain (ECU, pont, micromètre) scellent un Passeport Numérique consultable par QR Code.
+          </p>
+          <ul class="shift-bullets" id="shiftBullets">
+            <li><span class="ms">check_circle</span> Relevé photo &amp; extraction calculateur ECU/BSI</li>
+            <li><span class="ms">check_circle</span> 42 points physiques signés par mécanicien agréé</li>
+            <li><span class="ms">check_circle</span> Passeport QR partagé avec chaque acheteur</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="orbital-stage reveal-blur" style="--d: .12s">
+        <div class="orbital-ring" aria-hidden="true"></div>
+        <div class="orbital-ring-inner" aria-hidden="true"></div>
+
+        <div class="orbital-hub">
+          <img src="{{ url_for('static', filename='img/logo_badge.png') }}" alt="Emblème CarFolio">
+          <span>CARFOLIO CERT</span>
+        </div>
+
+        <div class="orbital-node node-top">
+          <b>01 · Identification</b>
+          <small id="nodeTopTag">VIN &amp; Non-Gage</small>
+        </div>
+        <div class="orbital-node node-right">
+          <b>02 · Kilométrage</b>
+          <small id="nodeRightTag">Scellé ECU / Photo</small>
+        </div>
+        <div class="orbital-node node-bottom">
+          <b>03 · Pont &amp; OBD</b>
+          <small id="nodeBottomTag">42 Points Mécaniques</small>
+        </div>
+        <div class="orbital-node node-left">
+          <b>04 · Passeport QR</b>
+          <small id="nodeLeftTag">Vente Transparente</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     5. INTERACTIVE 5-STEP PROCESS ("Follow One Vehicle")
+     ====================================================================== -->
+<section class="sec" id="process">
+  <div class="container">
+    <div class="sec-head center reveal-blur">
+      <span class="eyebrow">COMMENT ÇA MARCHE</span>
+      <h2 class="sec-h2">
+        Suivez Chaque Véhicule <span class="tone-muted">Étape par Étape</span>
+      </h2>
+      <p class="sec-lead">
+        Aucune annonce n'est validée sans franchir ces 5 opérations obligatoires dans l'un de nos ateliers partenaires à Tétouan, M'diq ou Fnideq.
+      </p>
+    </div>
+
+    <div class="stepper-shell reveal-blur" style="--d: .08s" id="processStepper">
+      <div class="stepper-tabs" role="tablist" aria-label="Étapes de contrôle CarFolio">
+        {% for op in operations %}
+        <button type="button"
+                class="step-tab {% if loop.first %}is-active{% endif %}"
+                data-step-index="{{ loop.index0 }}"
+                role="tab"
+                aria-selected="{{ 'true' if loop.first else 'false' }}">
+          <span class="step-tab-num">{{ op.etape }}</span>
+          <span>{{ op.court }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      {% for op in operations %}
+      <div class="stepper-body" data-step-panel="{{ loop.index0 }}" {% if not loop.first %}style="display:none"{% endif %}>
+        <div class="stepper-info">
+          <div>
+            <span class="step-counter">ÉTAPE 0{{ op.etape }} / 0{{ operations|length }}</span>
+            <span class="step-badge-pill">{{ op.badge }}</span>
+          </div>
+          <h3>{{ op.nom }}</h3>
+          <p>{{ op.description }}</p>
+          <ul class="step-points-list">
+            {% for pt in op.points %}
+            <li><span class="ms">check_circle</span><span>{{ pt }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="stepper-visual-card">
+          <div class="step-visual-top">
+            <span class="dot-medallion"><span class="ms">{{ op.icon }}</span></span>
+            <span class="step-visual-status">PROTOCOLE ACTIF</span>
+          </div>
+          <div class="step-visual-center">
+            <div class="step-visual-ghost">0{{ op.etape }}</div>
+            <h4>{{ op.court }} · {{ op.badge }}</h4>
+            <p class="mono" style="font-size:0.76rem; color:rgba(255,255,255,0.65); margin-top:0.4rem;">
+              {{ op.points|length }} contrôles obligatoires · Validation atelier
+            </p>
+          </div>
+          <div class="step-visual-bars" aria-hidden="true">
+            {% for i in range(1, 5) %}
+            <span class="{% if i <= op.etape %}on{% endif %}"></span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     6. PROTOCOL / TECHNOLOGY 5-CARD GRID
+     ====================================================================== -->
+<section class="sec sec-ice" id="technologie">
+  <div class="container">
+    <div class="sec-head reveal-blur">
+      <span class="eyebrow">POURQUOI ÇA FONCTIONNE</span>
+      <h2 class="sec-h2">
+        Les 5 Piliers <span class="tone-muted">de l'Audit 42 Points</span>
+      </h2>
+      <p class="sec-lead">
+        Chaque brique du protocole combine outillage physique en atelier (pont élévateur, valise OBD, testeur micrométrique) et traçabilité numérique.
+      </p>
+    </div>
+
+    <div class="tech-grid">
+      {% for op in operations %}
+      <article class="tech-card reveal-blur" style="--d: {{ '%.2f'|format(loop.index0 * 0.06) }}s">
+        <span class="tech-num">0{{ op.etape }}</span>
+        <div>
+          <span class="dot-medallion"><span class="ms">{{ op.icon }}</span></span>
+          <h3>{{ op.nom }}</h3>
+          <p>{{ op.description }}</p>
+        </div>
+        <span class="tech-pill">{{ op.badge }}</span>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="protocol-banner reveal-blur" style="--d: .18s">
+      <div class="protocol-banner-note">
+        <span class="ms">info</span>
+        <span><strong>Protocole complet disponible :</strong> consultez le détail exact des 42 points de contrôle vérifiés sur chaque véhicule.</span>
+      </div>
+      <a href="{{ url_for('operations') }}" class="btn-pill-dark">
+        Voir les 42 points en détail <span class="ms">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     7. TARGET PERFORMANCE BENTO
+     ====================================================================== -->
+<section class="sec" id="performance">
+  <div class="container">
+    <div class="sec-head center reveal-blur">
+      <span class="eyebrow">QUELS RÉSULTATS ATTENDRE ?</span>
+      <h2 class="sec-h2">
+        Des Standards <span class="tone-muted">Mesurables</span>
+      </h2>
+    </div>
+
+    <div class="bento-3">
+      <div class="bento-card reveal-blur">
+        <div>
+          <span class="bento-kicker">PROFONDEUR D'AUDIT</span>
+          <div class="bento-metric">42 Points</div>
+          <p class="bento-desc">Couvrant identité légale, calculateur ECU, mécanique, sécurité active et carrosserie au micromètre.</p>
+        </div>
+        <div class="bento-progress" aria-hidden="true">
+          <div class="bento-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="bento-card reveal-blur" style="--d: .08s">
+        <div>
+          <span class="bento-kicker">DÉLAI D'EXÉCUTION</span>
+          <div class="bento-metric">45 Min</div>
+          <p class="bento-desc">Diagnostic complet et remise du Passeport Numérique le jour même en atelier agréé.</p>
+        </div>
+        <div class="bento-compare" aria-hidden="true">
+          <div class="compare-row">
+            <span>Classique</span>
+            <div class="compare-bar slow"></div>
+          </div>
+          <div class="compare-row">
+            <span>CarFolio</span>
+            <div class="compare-bar fast"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card reveal-blur" style="--d: .16s">
+        <div>
+          <span class="bento-kicker">TRAÇABILITÉ RÉSEAU</span>
+          <div class="bento-metric">{{ total_controles }}+ Audits</div>
+          <p class="bento-desc">Historique horodaté et vérifiable en un scan sur tout le corridor Tétouan · M'diq · Fnideq.</p>
+        </div>
+        <div class="bento-status-row">
+          <span class="online-pill">CERTIFIÉ</span>
+          <div class="cyan-blocks" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     8. CARFOLIO PASSPORT++ (Interactive macOS Dashboard Mockup)
+     ====================================================================== -->
+<section class="sec sec-ice" id="passeport">
+  <div class="container">
+    <div class="sec-head center reveal-blur">
+      <span class="eyebrow">LA COUCHE NUMÉRIQUE</span>
+      <h2 class="sec-h2">
+        CarFolio <span class="tone-muted">Passport++</span>
+      </h2>
+      <p class="sec-lead">
+        Chaque inspection génère un passeport numérique infalsifiable. Explorez l'aperçu interactif consulté par l'acheteur avant même de se déplacer.
+      </p>
+    </div>
+
+    <div class="passport-window reveal-blur" style="--d: .08s" id="passportDash">
+      <div class="window-chrome">
+        <div class="chrome-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="chrome-title">passport.carfolio.ma/audit/CF-2026-TET-0128</div>
+        <span class="online-pill">CERTIFICAT ACTIF</span>
+      </div>
+
+      <div class="window-body">
+        <aside class="window-sidebar" role="tablist" aria-label="Vues du Passeport Numérique">
+          <button type="button" class="dash-tab is-active" data-dash-tab="km" role="tab" aria-selected="true">
+            <span class="ms">speed</span> Kilométrage &amp; ECU
+          </button>
+          <button type="button" class="dash-tab" data-dash-tab="meca" role="tab" aria-selected="false">
+            <span class="ms">engineering</span> Bilan Mécanique
+          </button>
+          <button type="button" class="dash-tab" data-dash-tab="peinture" role="tab" aria-selected="false">
+            <span class="ms">straighten</span> Peinture (µm)
+          </button>
+          <button type="button" class="dash-tab" data-dash-tab="qr" role="tab" aria-selected="false">
+            <span class="ms">qr_code_2</span> Historique &amp; QR
+          </button>
+        </aside>
+
+        <div class="window-pane">
+          <!-- Tab 1: Kilométrage -->
+          <div class="dash-panel is-active" data-dash-panel="km">
+            <div class="dash-pane-head">
+              <h3>Vérification Kilométrique Multi-Sources</h3>
+              <span>Atelier : Atlas Performance · Tétouan</span>
+            </div>
+            <div class="metric-compare-box">
+              <div class="mc-row">
+                <div class="mc-label"><span>Compteur Tableau de Bord (Photo Scellée)</span><b>94 210 km</b></div>
+                <div class="mc-track"><div class="mc-fill" style="width:76%"></div></div>
+              </div>
+              <div class="mc-row">
+                <div class="mc-label"><span>Mémoire Calculateur Moteur (ECU / BSI)</span><b>94 218 km</b></div>
+                <div class="mc-track"><div class="mc-fill emerald" style="width:76%"></div></div>
+              </div>
+            </div>
+            <div class="range-pills-grid">
+              <div class="range-pill-card">
+                <small>Écart Compteur / ECU</small>
+                <strong>+8 km</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Conforme</span>
+              </div>
+              <div class="range-pill-card">
+                <small>Châssis VIN</small>
+                <strong>Concordant</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Vérifié</span>
+              </div>
+              <div class="range-pill-card">
+                <small>Situation Légale</small>
+                <strong>0 Gage</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Libre</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Mécanique -->
+          <div class="dash-panel" data-dash-panel="meca">
+            <div class="dash-pane-head">
+              <h3>Diagnostic Moteur, OBD &amp; Sécurité Active</h3>
+              <span>Pont élévateur + Valise OBD-II</span>
+            </div>
+            <div class="metric-compare-box">
+              <div class="mc-row">
+                <div class="mc-label"><span>Usure Plaquettes &amp; Disques Avant</span><b>84 % restants</b></div>
+                <div class="mc-track"><div class="mc-fill emerald" style="width:84%"></div></div>
+              </div>
+              <div class="mc-row">
+                <div class="mc-label"><span>État Batterie &amp; Circuit de Charge</span><b>14.1 V / 92 %</b></div>
+                <div class="mc-track"><div class="mc-fill" style="width:92%"></div></div>
+              </div>
+            </div>
+            <div class="range-pills-grid">
+              <div class="range-pill-card">
+                <small>Codes Défaut OBD</small>
+                <strong>0 Critique</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Conforme</span>
+              </div>
+              <div class="range-pill-card">
+                <small>Étanchéité Carter</small>
+                <strong>Aucune fuite</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Sain</span>
+              </div>
+              <div class="range-pill-card">
+                <small>Pneumatiques (DOT)</small>
+                <strong>5.8 mm</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Optimal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Peinture -->
+          <div class="dash-panel" data-dash-panel="peinture">
+            <div class="dash-pane-head">
+              <h3>Cartographie Peinture au Micromètre</h3>
+              <span>Tolérance constructeur : 95 – 145 µm</span>
+            </div>
+            <div class="metric-compare-box">
+              <div class="mc-row">
+                <div class="mc-label"><span>Capot &amp; Pavillon (Peinture d'origine)</span><b>114 µm</b></div>
+                <div class="mc-track"><div class="mc-fill navy" style="width:45%"></div></div>
+              </div>
+              <div class="mc-row">
+                <div class="mc-label"><span>Longerons &amp; Soubassements (Marbre)</span><b>Intacts</b></div>
+                <div class="mc-track"><div class="mc-fill emerald" style="width:100%"></div></div>
+              </div>
+            </div>
+            <div class="range-pills-grid">
+              <div class="range-pill-card">
+                <small>Capot / Ailes AV</small>
+                <strong>112–118 µm</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Origine</span>
+              </div>
+              <div class="range-pill-card">
+                <small>Portières G/D</small>
+                <strong>115–121 µm</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Origine</span>
+              </div>
+              <div class="range-pill-card">
+                <small>Mastic Détecté</small>
+                <strong>0 Zone</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Sans choc</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: QR & Historique -->
+          <div class="dash-panel" data-dash-panel="qr">
+            <div class="dash-pane-head">
+              <h3>Passeport Numérique &amp; Sceau d'Authenticité</h3>
+              <span>Hash : #CF-9A42-TETOUAN</span>
+            </div>
+            <div class="metric-compare-box">
+              <div class="mc-row">
+                <div class="mc-label"><span>Score Global de Certification CarFolio</span><b>42 / 42 Points</b></div>
+                <div class="mc-track"><div class="mc-fill emerald" style="width:100%"></div></div>
+              </div>
+            </div>
+            <div class="range-pills-grid">
+              <div class="range-pill-card">
+                <small>Horodatage Atelier</small>
+                <strong>45 min</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Signé</span>
+              </div>
+              <div class="range-pill-card">
+                <small>Accès Acheteur</small>
+                <strong>QR Public</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Actif</span>
+              </div>
+              <div class="range-pill-card">
+                <small>Badge Annonce</small>
+                <strong>Vérifiée</strong>
+                <span class="in-range-tag"><span class="ms" style="font-size:14px;">check</span> Publiée</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="passport-mini-grid reveal-blur" style="--d: .14s">
+      <div class="mini-preview-card">
+        <h4>Courbe Kilométrique</h4>
+        <p>Vérification chronologique sans rupture suspecte.</p>
+        <svg viewBox="0 0 260 64" width="100%" height="54" aria-hidden="true">
+          <path d="M4 54 L65 44 L130 34 L195 20 L256 8 L256 62 L4 62 Z" fill="rgba(0,194,255,0.14)"/>
+          <path d="M4 54 L65 44 L130 34 L195 20 L256 8" stroke="#00C2FF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="mini-preview-card">
+        <h4>Taux de Conformité</h4>
+        <p>78 % des véhicules validés dès le premier passage.</p>
+        <div class="bento-progress" style="margin-top:1.45rem;" aria-hidden="true">
+          <div class="bento-progress-fill" style="width:78%;"></div>
+        </div>
+      </div>
+      <div class="mini-preview-card">
+        <h4>Activité 7 Jours</h4>
+        <p>Audits traités sur Tétouan, M'diq et Fnideq.</p>
+        <div class="mini-bars-7" aria-hidden="true">
+          <span style="height:45%"></span>
+          <span style="height:68%"></span>
+          <span style="height:55%"></span>
+          <span style="height:82%"></span>
+          <span style="height:74%"></span>
+          <span style="height:95%"></span>
+          <span style="height:62%"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     9. REGIONAL NETWORK, REAL LEAFLET MAP & RESPONSIBILITY SPLIT (#carte)
+     ====================================================================== -->
+<section class="sec-dark" id="carte">
+  <div class="seam-top from-ice" aria-hidden="true"></div>
+  <div class="seam-bottom" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="map-head-row reveal-blur">
+      <div class="sec-head">
+        <span class="eyebrow">COUVERTURE GÉOGRAPHIQUE RÉELLE</span>
+        <h2 class="sec-h2">
+          Réseau d'Ateliers <span class="tone-muted">Tétouan · M'diq · Fnideq</span>
+        </h2>
+        <p class="sec-lead">
+          Naviguez le long du corridor littoral A7 pour inspecter nos ateliers partenaires agréés et leurs spécialités techniques.
+        </p>
+      </div>
+
+      <div class="dark-kpis">
+        <div class="dark-kpi">
+          <b>{{ total_garages }}</b>
+          <span>ateliers agréés</span>
+        </div>
+        <div class="dark-kpi">
+          <b>{{ total_controles }}</b>
+          <span>véhicules audités</span>
+        </div>
+        <div class="dark-kpi">
+          <b>3</b>
+          <span>villes couvertes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-grid-dark">
+      <div class="map-frame-dark reveal-blur">
+        <div class="map-frame-top">
+          <h4><span class="ms">map</span> Carte interactive du littoral</h4>
+          <span class="map-legend-pill"><span class="map-legend-dot"></span> Ateliers CarFolio</span>
+        </div>
+
+        <div class="map-canvas">
+          <div id="leafletMap"></div>
+          <div class="map-city-tabs" role="tablist" aria-label="Choisir une ville du réseau">
+            <button type="button" class="btn-city-pill active" data-city="tetouan" role="tab" aria-selected="true"><span class="ms">location_on</span>Tétouan</button>
+            <button type="button" class="btn-city-pill" data-city="mdiq" role="tab" aria-selected="false"><span class="ms">location_on</span>M'diq</button>
+            <button type="button" class="btn-city-pill" data-city="fnideq" role="tab" aria-selected="false"><span class="ms">location_on</span>Fnideq</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="zoneDetailsPanel" class="zone-info-card reveal-blur" style="--d: .1s">
+        <!-- Rempli dynamiquement par static/js/map.js -->
+      </div>
+    </div>
+
+    <!-- Split Responsibility Matrix (Siteli #deployment motif) -->
+    <div class="split-matrix reveal-blur" style="--d: .16s">
+      <div class="split-matrix-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.35rem;">GOUVERNANCE D'AUDIT</span>
+          <h3>Une séparation claire des responsabilités</h3>
+        </div>
+        <a href="{{ url_for('zones') }}" class="btn-pill-glass" style="padding:0.65rem 1.25rem; font-size:0.84rem;">
+          Voir l'annuaire complet <span class="ms">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="split-cols">
+        <div class="split-col">
+          <span class="split-col-tag">CARFOLIO &amp; ATELIER AGRÉÉ</span>
+          <ul>
+            <li><span class="ms">check_circle</span> Inspection physique sur pont &amp; valise OBD</li>
+            <li><span class="ms">check_circle</span> Mesure micrométrique &amp; cliché compteur scellé</li>
+            <li><span class="ms">check_circle</span> Émission du Passeport Numérique infalsifiable</li>
+            <li><span class="ms">check_circle</span> Neutralité stricte : aucun rachat ni commission</li>
+          </ul>
+        </div>
+        <div class="split-col">
+          <span class="split-col-tag">VENDEUR &amp; ACHETEUR</span>
+          <ul>
+            <li><span class="ms">check_circle</span> Présentation du véhicule et de la carte grise originale</li>
+            <li><span class="ms">check_circle</span> Accès libre et transparent au Passeport QR</li>
+            <li><span class="ms">check_circle</span> Négociation sereine basée sur des faits mesurés</li>
+            <li><span class="ms">check_circle</span> Zéro déplacement inutile ni mauvaise surprise</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     10. WHERE IT APPLIES — CAROUSEL (#profils)
+     ====================================================================== -->
+<section class="sec" id="profils">
+  <div class="container">
+    <div class="carousel-header reveal-blur">
+      <div class="sec-head" style="margin-bottom:0;">
+        <span class="eyebrow">EST-CE POUR MOI ?</span>
+        <h2 class="sec-h2" style="margin-bottom:0;">
+          À Qui S'Adresse <span class="tone-muted">CarFolio</span>
+        </h2>
+      </div>
+
+      <div class="carousel-controls">
+        <button type="button" class="carousel-arrow" id="carouselPrev" aria-label="Carte précédente">
+          <span class="ms">arrow_back</span>
+        </button>
+        <button type="button" class="carousel-arrow" id="carouselNext" aria-label="Carte suivante">
+          <span class="ms">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="carousel-track reveal-blur" id="profileCarousel" style="--d: .08s">
+      <article class="profile-card">
+        <div>
+          <span class="dot-medallion"><span class="ms">person_search</span></span>
+          <h3>Acheteurs Particuliers</h3>
+          <div class="profile-ps">
+            <div>
+              <span class="ps-label">PROBLÈME</span>
+              <p class="ps-text">Peur du compteur reculé ou d'un accident caché après paiement.</p>
+            </div>
+            <div>
+              <span class="ps-label">SOLUTION</span>
+              <p class="ps-text">Rapport complet en 42 points et lecture ECU avant de conclure.</p>
+            </div>
+          </div>
+        </div>
+        <div class="roi-pills">
+          <span class="roi-pill">0 Vice caché</span>
+          <span class="roi-pill">45 min</span>
+        </div>
+      </article>
+
+      <article class="profile-card">
+        <div>
+          <span class="dot-medallion"><span class="ms">sell</span></span>
+          <h3>Vendeurs Particuliers</h3>
+          <div class="profile-ps">
+            <div>
+              <span class="ps-label">PROBLÈME</span>
+              <p class="ps-text">Visites sans suite, méfiance des acheteurs et négociations agressives.</p>
+            </div>
+            <div>
+              <span class="ps-label">SOLUTION</span>
+              <p class="ps-text">Badge « Vérifiée par CarFolio » et Passeport QR qui prouvent l'état réel.</p>
+            </div>
+          </div>
+        </div>
+        <div class="roi-pills">
+          <span class="roi-pill">Vente 2× rapide</span>
+          <span class="roi-pill">Prix justifié</span>
+        </div>
+      </article>
+
+      <article class="profile-card">
+        <div>
+          <span class="dot-medallion"><span class="ms">family_restroom</span></span>
+          <h3>Familles &amp; 1er Achat</h3>
+          <div class="profile-ps">
+            <div>
+              <span class="ps-label">PROBLÈME</span>
+              <p class="ps-text">Difficile d'évaluer freins, trains roulants et pneus sans œil expert.</p>
+            </div>
+            <div>
+              <span class="ps-label">SOLUTION</span>
+              <p class="ps-text">Contrôle sécurité active complet sur pont élévateur par des pros.</p>
+            </div>
+          </div>
+        </div>
+        <div class="roi-pills">
+          <span class="roi-pill">Sécurité 100%</span>
+          <span class="roi-pill">42 points</span>
+        </div>
+      </article>
+
+      <article class="profile-card">
+        <div>
+          <span class="dot-medallion"><span class="ms">waves</span></span>
+          <h3>Résidents M'diq &amp; Côte</h3>
+          <div class="profile-ps">
+            <div>
+              <span class="ps-label">PROBLÈME</span>
+              <p class="ps-text">Trajets coûteux vers d'autres villes pour trouver un diagnostic fiable.</p>
+            </div>
+            <div>
+              <span class="ps-label">SOLUTION</span>
+              <p class="ps-text">Antennes agréées sur la rocade A7 (M'diq, Cabo Negro, Marina).</p>
+            </div>
+          </div>
+        </div>
+        <div class="roi-pills">
+          <span class="roi-pill">Proximité A7</span>
+          <span class="roi-pill">Sur RDV</span>
+        </div>
+      </article>
+
+      <article class="profile-card">
+        <div>
+          <span class="dot-medallion"><span class="ms">verified_user</span></span>
+          <h3>Zone Frontalière Fnideq</h3>
+          <div class="profile-ps">
+            <div>
+              <span class="ps-label">PROBLÈME</span>
+              <p class="ps-text">Risque de non-conformité documentaire ou de modifications structurelles.</p>
+            </div>
+            <div>
+              <span class="ps-label">SOLUTION</span>
+              <p class="ps-text">Contrôle rigoureux VIN, carte grise, non-gage et soubassements.</p>
+            </div>
+          </div>
+        </div>
+        <div class="roi-pills">
+          <span class="roi-pill">Audit VIN</span>
+          <span class="roi-pill">Non-gage</span>
+        </div>
+      </article>
+
+      <article class="profile-card">
+        <div>
+          <span class="dot-medallion"><span class="ms">home_repair_service</span></span>
+          <h3>Ateliers Partenaires</h3>
+          <div class="profile-ps">
+            <div>
+              <span class="ps-label">PROBLÈME</span>
+              <p class="ps-text">Valoriser l'expertise mécanique au-delà de la simple réparation ponctuelle.</p>
+            </div>
+            <div>
+              <span class="ps-label">SOLUTION</span>
+              <p class="ps-text">Tablette d'audit fournie, protocole normé et flux de clients qualifiés.</p>
+            </div>
+          </div>
+        </div>
+        <div class="roi-pills">
+          <span class="roi-pill">Flux qualifié</span>
+          <span class="roi-pill">Label officiel</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="carousel-dots" id="carouselDots" aria-label="Pagination du carrousel"></div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     11. PILLARS GALLERY & TIMELINE (#a-propos)
+     ====================================================================== -->
+<section class="sec" id="a-propos" style="padding-top:2rem;">
+  <div class="container">
+    <div class="sec-head reveal-blur">
+      <span class="eyebrow">NOTRE RAISON D'ÊTRE &amp; PARCOURS</span>
+      <h2 class="sec-h2">
+        La Confiance Se Prouve, <span class="tone-muted">Véhicule par Véhicule</span>
+      </h2>
+    </div>
+
+    <div class="team-timeline-grid">
+      <div class="pillars-expand-list reveal-blur" id="pillarsGallery">
+        <article class="pillar-panel is-active" data-pillar-index="0">
+          <span class="pillar-panel-num">01 / NEUTRALITÉ</span>
+          <div>
+            <h3>Zéro Achat, Zéro Revente</h3>
+            <p>CarFolio n'achète et ne revend aucune voiture. Nous n'avons aucun intérêt financier à cacher un défaut : notre seul produit est la vérité technique.</p>
+          </div>
+          <span class="pillar-panel-foot">Indépendance totale</span>
+        </article>
+
+        <article class="pillar-panel" data-pillar-index="1">
+          <span class="pillar-panel-num">02 / RIGUEUR</span>
+          <div>
+            <h3>Protocole 42 Points</h3>
+            <p>Relevé kilométrique scellé, extraction calculateur ECU/BSI et mesure de peinture au micromètre sur chaque panneau de carrosserie.</p>
+          </div>
+          <span class="pillar-panel-foot">45 minutes en atelier</span>
+        </article>
+
+        <article class="pillar-panel" data-pillar-index="2">
+          <span class="pillar-panel-num">03 / TRAÇABILITÉ</span>
+          <div>
+            <h3>Passeport QR Infalsifiable</h3>
+            <p>Chaque véhicule certifié reçoit un passeport numérique consultable à tout moment par l'acheteur avant même de se déplacer.</p>
+          </div>
+          <span class="pillar-panel-foot">Preuve horodatée</span>
+        </article>
+
+        <article class="pillar-panel" data-pillar-index="3">
+          <span class="pillar-panel-num">04 / PROXIMITÉ</span>
+          <div>
+            <h3>Ancrage Littoral Nord</h3>
+            <p>Un maillage opérationnel le long de l'autoroute A7 : Tétouan, M'diq et Fnideq couverts par {{ total_garages }} ateliers partenaires agréés.</p>
+          </div>
+          <span class="pillar-panel-foot">Tétouan · M'diq · Fnideq</span>
+        </article>
+      </div>
+
+      <div class="timeline-box reveal-blur" style="--d: .12s">
+        <span class="eyebrow" style="margin-bottom:0.35rem;">NOTRE PARCOURS</span>
+        <h3 style="font-size:1.3rem; font-weight:800;">De l'idée au réseau régional</h3>
+
+        <ul class="timeline-list" id="timelineList">
+          <li>
+            <button type="button" class="timeline-step is-active">
+              <span class="tl-dash"></span>
+              <div>
+                <b>2024 · Naissance du projet à Tétouan</b>
+                <span>Constat terrain : trop de transactions conclues sans la moindre vérification mécanique indépendante.</span>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="timeline-step">
+              <span class="tl-dash"></span>
+              <div>
+                <b>2025 · Protocole 42 Points &amp; Premiers Ateliers</b>
+                <span>Sélection rigoureuse des garages pilotes, normalisation des mesures ECU/peinture et création du Passeport QR.</span>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="timeline-step">
+              <span class="tl-dash"></span>
+              <div>
+                <b>2026 · Déploiement Littoral Nord</b>
+                <span>Extension vers M'diq et Fnideq avec {{ total_controles }} contrôles réalisés et {{ total_garages }} ateliers agréés.</span>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="timeline-step">
+              <span class="tl-dash"></span>
+              <div>
+                <b>Charte Qualité CarFolio</b>
+                <span>« La confiance ne se promet pas : elle se prouve, véhicule par véhicule. »</span>
+              </div>
+            </button>
+          </li>
+        </ul>
+
+        <div style="margin-top:1.35rem;">
+          <a href="{{ url_for('a_propos') }}" class="btn-pill-light">
+            Lire la présentation complète <span class="ms">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     12. SEARCHABLE FAQ ACCORDION (#faq)
+     ====================================================================== -->
+<section class="sec" id="faq">
+  <div class="container">
+    <div class="sec-head center reveal-blur">
+      <span class="eyebrow">ASK THE EXPERT</span>
+      <h2 class="sec-h2">
+        Questions <span class="tone-muted">Fréquentes</span>
+      </h2>
+    </div>
+
+    <div class="faq-wrap reveal-blur" style="--d: .08s">
+      <div class="faq-search-box">
+        <span class="ms">search</span>
+        <input type="search" id="faqSearch" class="faq-search-input" placeholder="Rechercher une question (ex : compteur, durée, Tétouan, prix)...">
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-q" aria-expanded="true">
+            <span>Combien de temps dure un contrôle CarFolio en atelier ?</span>
+            <span class="ms">expand_more</span>
+          </button>
+          <div class="faq-a">
+            Un audit complet en 42 points dure environ <strong>45 minutes</strong> sur rendez-vous. Le Passeport Numérique et son QR Code sont générés immédiatement à l'issue du passage sur pont.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Comment détectez-vous les compteurs kilométriques trafiqués ?</span>
+            <span class="ms">expand_more</span>
+          </button>
+          <div class="faq-a">
+            Nous combinons un cliché photographique scellé du tableau de bord, l'extraction des données enregistrées dans les calculateurs (ECU/BSI) via valise OBD professionnelle et la comparaison avec notre registre historique.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>CarFolio achète-t-il ou revend-il des voitures d'occasion ?</span>
+            <span class="ms">expand_more</span>
+          </button>
+          <div class="faq-a">
+            Non. CarFolio est un tiers de confiance strictement indépendant. Nous n'achetons, ne reprenons et ne revendons aucun véhicule afin de garantir une neutralité totale.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Dans quelles villes puis-je faire inspecter un véhicule ?</span>
+            <span class="ms">expand_more</span>
+          </button>
+          <div class="faq-a">
+            Notre réseau actif couvre tout le corridor littoral Nord : <strong>Tétouan</strong> (hub principal), <strong>M'diq</strong> (rocade A7 / Cabo Negro) et <strong>Fnideq</strong> (pôle frontalier).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>À quoi sert le test de peinture au micromètre ?</span>
+            <span class="ms">expand_more</span>
+          </button>
+          <div class="faq-a">
+            Le testeur mesure l'épaisseur du revêtement en microns (µm) sur chaque élément. Une valeur anormalement élevée révèle immédiatement la présence de mastic ou d'une zone repeinte suite à un choc masqué.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>Comment un garage peut-il devenir atelier partenaire agréé ?</span>
+            <span class="ms">expand_more</span>
+          </button>
+          <div class="faq-a">
+            Les ateliers équipés d'un pont élévateur et d'un outil de diagnostic à Tétouan, M'diq ou Fnideq peuvent déposer leur candidature via notre formulaire de contact. Nous fournissons la tablette d'audit et le protocole normé.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     13. CONTACT SECTION & FLOATING SKY CTA BOOKEND
+     ====================================================================== -->
+<section class="sec sec-ice" id="contact">
+  <div class="container">
+    <div class="sec-head reveal-blur">
+      <span class="eyebrow">ÉCHANGEONS ENSEMBLE</span>
+      <h2 class="sec-h2">
+        Contactez l'Équipe <span class="tone-muted">CarFolio</span>
+      </h2>
+      <p class="sec-lead">
+        Prenez rendez-vous pour faire auditer un véhicule avant achat, ou rejoignez notre réseau d'ateliers partenaires.
+      </p>
+    </div>
+
+    <div class="contact-layout">
+      <div class="contact-panel reveal-blur">
+        <h3 style="font-size:1.25rem; font-weight:800;">Suivez-nous &amp; Coordonnées</h3>
+        <ul class="social-list">
+          <li>
+            <a href="https://www.instagram.com/car_folio?cplk=dzRnZW9vZWJwYWw5" target="_blank" rel="noopener">
+              <svg class="social-svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <span>Instagram <small>@car_folio</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">
+              <svg class="social-svg" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <span>LinkedIn <small>CarFolio Maroc</small></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://facebook.com" target="_blank" rel="noopener">
+              <svg class="social-svg" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+              <span>Facebook <small>CarFolio Officiel</small></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="direct-rows">
+          <div class="direct-row">
+            <span class="dot-medallion sm"><span class="ms">location_on</span></span>
+            <div>
+              <b>Siège Opérationnel</b>
+              <span>Avenue des FAR, Quartier Administratif, Tétouan</span>
+            </div>
+          </div>
+          <div class="direct-row">
+            <span class="dot-medallion sm"><span class="ms">call</span></span>
+            <div>
+              <b>Ligne Directe / WhatsApp</b>
+              <span>+212 5 39 96 12 34 / +212 6 61 00 00 00</span>
+            </div>
+          </div>
+          <div class="direct-row">
+            <span class="dot-medallion sm"><span class="ms">mail</span></span>
+            <div>
+              <b>Email Officiel</b>
+              <span>contact@carfolio.ma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal-blur" style="--d: .1s">
+        <h3>Envoyez-nous un message</h3>
+        <p>Notre équipe régionale vous répond sous 24h ouvrées.</p>
+
+        <form method="POST" action="{{ url_for('contact') }}">
+          <div class="input-row">
+            <label for="homeNom">Votre nom complet *</label>
+            <input id="homeNom" type="text" name="nom" required class="custom-input" placeholder="Ex: Karim Benali">
+          </div>
+          <div class="input-row">
+            <label for="homeEmail">Votre adresse email *</label>
+            <input id="homeEmail" type="email" name="email" required class="custom-input" placeholder="karim@example.com">
+          </div>
+          <div class="input-row">
+            <label for="homeVille">Votre ville dans le Nord</label>
+            <select id="homeVille" name="ville" class="custom-input">
+              <option value="tetouan">Tétouan</option>
+              <option value="mdiq">M'diq (Rincón)</option>
+              <option value="fnideq">Fnideq (Castillejos)</option>
+              <option value="martil">Martil / Cabo Negro</option>
+              <option value="autre">Autre localité (Tanger-Tétouan)</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <label for="homeSujet">Objet de votre prise de contact</label>
+            <select id="homeSujet" name="sujet" class="custom-input">
+              <option>Faire auditer un véhicule avant achat</option>
+              <option>Devenir atelier / garage partenaire agréé</option>
+              <option>Demande d'information sur les 42 points</option>
+              <option>Partenariat ou relation presse</option>
+            </select>
+          </div>
+          <div class="input-row">
+            <label for="homeMessage">Votre message *</label>
+            <textarea id="homeMessage" name="message" rows="4" required class="custom-input" placeholder="Précisez le modèle ou votre besoin..."></textarea>
+          </div>
+          <button type="submit" class="btn-pill-dark" style="width:100%; justify-content:center;">
+            Envoyer mon message <span class="ms">send</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bottom Floating Atmospheric Sky CTA Bookend -->
+<section class="bottom-cta-sec">
+  <div class="container">
+    <div class="sky-cta-card reveal-blur">
+      <div class="clouds-layer" aria-hidden="true">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+      </div>
+      <h2 class="hero-h2">
+        Chaque véhicule, <span>certifié avec preuve.</span>
+      </h2>
+      <div class="sky-cta-actions">
+        <button type="button" class="btn-pill-dark" data-open-chat>
+          PLANIFIER UN AUDIT MAINTENANT <span class="ms">arrow_forward</span>
+        </button>
+        <a href="mailto:contact@carfolio.ma" class="sky-cta-mail">contact@carfolio.ma</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

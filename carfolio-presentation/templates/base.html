@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CarFolio — Audit Automobile Certifié | Tétouan · M'diq · Fnideq{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}CarFolio, tiers de confiance automobile certifié dans le Nord du Maroc : audit physique en 42 points, passeport numérique et réseau d'ateliers agréés à Tétouan, M'diq et Fnideq.{% endblock %}">
+  <meta name="theme-color" content="#01405b">
+  <meta property="og:site_name" content="CarFolio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CarFolio — Audit Automobile Certifié en 45 min">
+  <meta property="og:description" content="Achetez mieux. Vendez serein. Chaque véhicule est audité physiquement en 42 points avant publication.">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo_badge.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo_badge.png') }}">
+
+  <!-- Google Fonts: Manrope & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
+
+  <!-- CarFolio Design System -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/presentation.css') }}">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- Morphing Header (Transparent Top -> Floating Dark Pill on Scroll) -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-shell" aria-label="Navigation principale">
+      <a class="nav-brand" href="{{ url_for('index') }}" aria-label="CarFolio — Accueil">
+        <img class="nav-brand-badge" src="{{ url_for('static', filename='img/logo_badge.png') }}" alt="CarFolio" width="34" height="34">
+        <span>
+          CARFOLIO
+          <span class="nav-brand-sub">AUDIT AUTOMOBILE</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li class="nav-item" data-dropdown>
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            Protocole <span class="ms chev">expand_more</span>
+          </button>
+          <div class="nav-dropdown" role="menu">
+            <a class="dropdown-link" href="{{ url_for('index') }}#process">
+              <span class="dot-medallion sm"><span class="ms">checklist</span></span>
+              <div>
+                <strong>Suivre un Véhicule</strong>
+                <span>Les 5 étapes d'inspection en 45 min</span>
+              </div>
+            </a>
+            <a class="dropdown-link" href="{{ url_for('operations') }}">
+              <span class="dot-medallion sm"><span class="ms">rule</span></span>
+              <div>
+                <strong>Les 42 Points</strong>
+                <span>Protocole physique &amp; légal complet</span>
+              </div>
+            </a>
+            <a class="dropdown-link" href="{{ url_for('index') }}#probleme">
+              <span class="dot-medallion sm"><span class="ms">speed</span></span>
+              <div>
+                <strong>Anti-Fraude Compteur</strong>
+                <span>Comparaison ECU/BSI &amp; registre</span>
+              </div>
+            </a>
+            <a class="dropdown-link" href="{{ url_for('index') }}#performance">
+              <span class="dot-medallion sm"><span class="ms">verified</span></span>
+              <div>
+                <strong>Standards &amp; Résultats</strong>
+                <span>Indicateurs de fiabilité mesurables</span>
+              </div>
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item" data-dropdown>
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            Plateforme <span class="ms chev">expand_more</span>
+          </button>
+          <div class="nav-dropdown" role="menu">
+            <a class="dropdown-link" href="{{ url_for('index') }}#passeport">
+              <span class="dot-medallion sm"><span class="ms">qr_code_2</span></span>
+              <div>
+                <strong>CarFolio Passport++</strong>
+                <span>Interface numérique &amp; certificat QR</span>
+              </div>
+            </a>
+            <a class="dropdown-link" href="{{ url_for('index') }}#carte">
+              <span class="dot-medallion sm"><span class="ms">map</span></span>
+              <div>
+                <strong>Carte Interactive A7</strong>
+                <span>Tétouan · M'diq · Fnideq en direct</span>
+              </div>
+            </a>
+            <a class="dropdown-link" href="{{ url_for('recherche_ai') }}">
+              <span class="dot-medallion sm"><span class="ms">auto_awesome</span></span>
+              <div>
+                <strong>CarFolio AI</strong>
+                <span>Recherche intelligente achat &amp; location</span>
+              </div>
+            </a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link {% if request.path.startswith('/location') %}active{% endif %}" href="{{ url_for('location') }}">Location</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/zones' %}active{% endif %}" href="{{ url_for('zones') }}">Réseau</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('index') }}#profils">Profils</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('index') }}#faq">FAQ</a>
+        </li>
+
+        <li class="nav-item" data-dropdown>
+          <button type="button" class="nav-trigger" aria-expanded="false">
+            Entreprise <span class="ms chev">expand_more</span>
+          </button>
+          <div class="nav-dropdown" role="menu">
+            <a class="dropdown-link" href="{{ url_for('a_propos') }}">
+              <span class="dot-medallion sm"><span class="ms">balance</span></span>
+              <div>
+                <strong>Vision &amp; Neutralité</strong>
+                <span>Pourquoi CarFolio a été créé</span>
+              </div>
+            </a>
+            <a class="dropdown-link" href="{{ url_for('contact') }}">
+              <span class="dot-medallion sm"><span class="ms">mail</span></span>
+              <div>
+                <strong>Contact &amp; Partenariats</strong>
+                <span>Devenir atelier agréé dans le Nord</span>
+              </div>
+            </a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="nav-language" role="group" aria-label="Choisir la langue" data-language-switch>
+          <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <button type="button" class="nav-cta" data-open-chat>
+          <span class="cta-label">Planifier un Audit</span>
+          <span class="ms">arrow_forward</span>
+        </button>
+        <button type="button" class="nav-mobile-toggle" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span class="ms">menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="mobile-drawer-list">
+      <li><a href="{{ url_for('index') }}">Accueil <span class="ms">chevron_right</span></a></li>
+      <li><a href="{{ url_for('operations') }}">Les 42 Points d'Audit <span class="ms">chevron_right</span></a></li>
+      <li><a href="{{ url_for('location') }}">Location Automobile (Prototype) <span class="ms">chevron_right</span></a></li>
+      <li><a href="{{ url_for('recherche_ai') }}">CarFolio AI <span class="ms">chevron_right</span></a></li>
+      <li><a href="{{ url_for('index') }}#passeport">CarFolio Passport++ <span class="ms">chevron_right</span></a></li>
+      <li><a href="{{ url_for('zones') }}">Réseau Tétouan · M'diq · Fnideq <span class="ms">chevron_right</span></a></li>
+      <li><a href="{{ url_for('a_propos') }}">À Propos &amp; Vision <span class="ms">chevron_right</span></a></li>
+      <li><a href="{{ url_for('contact') }}">Contact &amp; Rendez-vous <span class="ms">chevron_right</span></a></li>
+    </ul>
+  </div>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, msg in messages %}
+          <div class="flash-message flash-{{ category }}" role="status">
+            <span class="ms">{{ 'check_circle' if category == 'success' else 'error' }}</span>
+            <span>{{ msg }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main Content -->
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Deep Ocean Footer with White-to-Transparent Gradient Bridge & Watermark -->
+  <footer class="site-footer">
+    <div class="seam-top" aria-hidden="true"></div>
+    <div class="footer-hairline" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="nav-brand" href="{{ url_for('index') }}">
+            <img class="nav-brand-badge" src="{{ url_for('static', filename='img/logo_badge.png') }}" alt="CarFolio" width="36" height="36">
+            <span>
+              CARFOLIO
+              <span class="nav-brand-sub">CIRCULAR TRUST · MAROC</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            Tiers certificateur automobile indépendant dans le Nord du Maroc. Un audit physique de 42 points obligatoire avant toute mise en vente.
+          </p>
+          <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <a class="dot-medallion sm" href="https://www.instagram.com/car_folio?cplk=dzRnZW9vZWJwYWw5" target="_blank" rel="noopener" aria-label="Instagram CarFolio">
+              <span class="ms">photo_camera</span>
+            </a>
+            <a class="dot-medallion sm" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn CarFolio">
+              <span class="ms">share</span>
+            </a>
+            <a href="mailto:contact@carfolio.ma" class="mono" style="font-size:0.84rem; color:rgba(255,255,255,0.82);">contact@carfolio.ma</a>
+          </div>
+        </div>
+
+        <div class="footer-links-cols">
+          <div class="footer-col">
+            <h5>Protocole</h5>
+            <ul>
+              <li><a href="{{ url_for('index') }}#process">Les 5 opérations</a></li>
+              <li><a href="{{ url_for('operations') }}">Audit 42 points</a></li>
+              <li><a href="{{ url_for('index') }}#probleme">Détection fraude</a></li>
+              <li><a href="{{ url_for('index') }}#performance">Standards atelier</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Plateforme</h5>
+            <ul>
+              <li><a href="{{ url_for('index') }}#passeport">CarFolio Passport++</a></li>
+              <li><a href="{{ url_for('index') }}#carte">Carte interactive</a></li>
+              <li><a href="{{ url_for('zones') }}">Ateliers agréés</a></li>
+              <li><a href="{{ url_for('index') }}#profils">Profils couverts</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Entreprise</h5>
+            <ul>
+              <li><a href="{{ url_for('a_propos') }}">Notre histoire</a></li>
+              <li><a href="{{ url_for('index') }}#a-propos">Parcours 2024–2026</a></li>
+              <li><a href="{{ url_for('index') }}#faq">FAQ CarFolio</a></li>
+              <li><a href="{{ url_for('contact') }}">Devenir partenaire</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Légal</h5>
+            <ul>
+              <li><a href="{{ url_for('a_propos') }}">Charte de neutralité</a></li>
+              <li><a href="{{ url_for('contact') }}">Protection CNDP</a></li>
+              <li><a href="{{ url_for('contact') }}">Mentions légales</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CarFolio. Tous droits réservés.</span>
+        <span class="mono">Tétouan · M'diq · Fnideq · Maroc</span>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">CARFOLIO</div>
+  </footer>
+
+  <!-- Persistent Floating Quick-Audit / Chat Widget -->
+  <button type="button" class="chat-fab" id="chatFab" aria-label="Ouvrir l'assistant rendez-vous CarFolio" aria-expanded="false">
+    <span class="ms">chat_bubble</span>
+  </button>
+
+  <div class="chat-drawer" id="chatDrawer" role="dialog" aria-label="Planifier un audit CarFolio">
+    <div class="chat-head">
+      <div style="display:flex; align-items:center; gap:0.65rem;">
+        <div class="chat-avatars" aria-hidden="true">
+          <span>TE</span><span>MD</span><span>FN</span>
+        </div>
+        <span class="chat-status">● 3 hubs ouverts</span>
+      </div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Fermer">
+        <span class="ms">close</span>
+      </button>
+    </div>
+    <h4>Parler à notre équipe</h4>
+    <p>Réservez votre audit physique de 45 min ou posez une question à nos experts locaux.</p>
+
+    <div class="chat-city-pills" role="group" aria-label="Choisir une ville">
+      <button type="button" class="chat-city-btn is-active" data-chat-city="Tétouan">Tétouan</button>
+      <button type="button" class="chat-city-btn" data-chat-city="M'diq">M'diq</button>
+      <button type="button" class="chat-city-btn" data-chat-city="Fnideq">Fnideq</button>
+    </div>
+
+    <form id="chatQuickForm">
+      <div class="input-row" style="margin-bottom:0.75rem;">
+        <input type="email" id="chatEmailInput" required class="custom-input" placeholder="votre@email.com">
+      </div>
+      <button type="submit" class="btn-pill-dark" style="width:100%; justify-content:center;">
+        Continuer <span class="ms">arrow_forward</span>
+      </button>
+    </form>
+    <div class="chat-feedback" id="chatFeedback"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+    }
+  }
+  </script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="{{ url_for('static', filename='js/map.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/ui.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/hero-car.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/car-viewer.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+
+  <!-- Custom Luxury Automotive Cursor (Desktop) -->
+  <div class="cf-cursor-dot" id="cfCursorDot" aria-hidden="true"></div>
+  <div class="cf-cursor-ring" id="cfCursorRing" aria-hidden="true"></div>
+  <script>
+    (function () {
+      if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+      const dot = document.getElementById('cfCursorDot');
+      const ring = document.getElementById('cfCursorRing');
+      if (!dot || !ring) return;
+
+      document.body.classList.add('cf-custom-cursor');
+      let mx = -100, my = -100, rx = -100, ry = -100, visible = false;
+
+      window.addEventListener('mousemove', function (e) {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = mx + 'px';
+        dot.style.top = my + 'px';
+        if (!visible) {
+          visible = true;
+          dot.style.opacity = '1';
+          ring.style.opacity = '1';
+        }
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', function () {
+        visible = false;
+        dot.style.opacity = '0';
+        ring.style.opacity = '0';
+      });
+
+      window.addEventListener('mousedown', function () { ring.classList.add('is-down'); });
+      window.addEventListener('mouseup', function () { ring.classList.remove('is-down'); });
+
+      const hoverSelector = 'a, button, select, input, textarea, [role="button"], .bento-card, .cf-brand-tile';
+      document.addEventListener('mouseover', function (e) {
+        if (e.target.closest(hoverSelector)) ring.classList.add('is-hover');
+      });
+      document.addEventListener('mouseout', function (e) {
+        if (e.target.closest(hoverSelector)) ring.classList.remove('is-hover');
+      });
+
+      function animateRing() {
+        rx += (mx - rx) * 0.18;
+        ry += (my - ry) * 0.18;
+        ring.style.left = rx + 'px';
+        ring.style.top = ry + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      requestAnimationFrame(animateRing);
+    })();
+  </script>
+</body>
+</html>
